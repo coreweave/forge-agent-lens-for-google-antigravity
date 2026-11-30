@@ -142,7 +142,7 @@ def test_install_registers_the_bundled_plugin_and_saves_the_environment(
         + "✓ Project              my-team/antigravity-traces\n"
         + "✓ W&B API key          WANDB_API_KEY\n"
         + CONTENT_ON
-        + "View traces: https://wandb.ai/my-team/antigravity-traces/weave/agents\n"
+        + "View traces: https://forge.coreweave.com/wandb/my-team/antigravity-traces/weave/agents\n"
     )
 
 
@@ -342,7 +342,7 @@ def test_status_reports_settings_saved_for_apps_started_outside_a_shell(
         + f"✓ Project              my-team/antigravity-traces{from_file}\n"
         + "✓ W&B API key          WANDB_API_KEY\n"
         + f"✓ Content capture      off: only names and timing are exported{from_file}\n"
-        + "View traces: https://wandb.ai/my-team/antigravity-traces/weave/agents\n"
+        + "View traces: https://forge.coreweave.com/wandb/my-team/antigravity-traces/weave/agents\n"
     )
 
 
