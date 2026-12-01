@@ -52,7 +52,7 @@ Saved trace settings from the environment to ~/.forge-agent-lens-for-google-anti
 ✓ Project              my-team/antigravity-traces
 ✓ W&B API key          WANDB_API_KEY
 ✓ Content capture      on: prompts, responses, reasoning, and tool I/O are exported
-View traces: https://wandb.ai/my-team/antigravity-traces/weave/agents
+View traces: https://forge.coreweave.com/wandb/my-team/antigravity-traces/weave/agents
 ```
 
 The hook runs with the environment that Antigravity was started in, and
@@ -78,7 +78,7 @@ change the settings file for you.
 hook also logs a link to that conversation:
 
 ```text
-forge-agent-lens-for-google-antigravity: View traces: https://wandb.ai/my-team/antigravity-traces/weave/agents/conversations/<conversation-id>
+forge-agent-lens-for-google-antigravity: View traces: https://forge.coreweave.com/wandb/my-team/antigravity-traces/weave/agents/conversations/<conversation-id>
 ```
 
 Antigravity doesn't show hook output in its terminal UI or in `agy -p` output.

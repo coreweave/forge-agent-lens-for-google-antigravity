@@ -8,10 +8,22 @@ from forge_antigravity.links import agents_url
 @pytest.mark.parametrize(
     ("environment", "expected"),
     [
-        ({}, "https://wandb.ai/my-team/antigravity-traces/weave/agents"),
+        ({}, "https://forge.coreweave.com/wandb/my-team/antigravity-traces/weave/agents"),
         (
             {"WANDB_BASE_URL": "https://api.wandb.ai/"},
-            "https://wandb.ai/my-team/antigravity-traces/weave/agents",
+            "https://forge.coreweave.com/wandb/my-team/antigravity-traces/weave/agents",
+        ),
+        (
+            {"WANDB_BASE_URL": "https://api.forge.coreweave.com"},
+            "https://forge.coreweave.com/wandb/my-team/antigravity-traces/weave/agents",
+        ),
+        (
+            {"WANDB_BASE_URL": "https://forge.coreweave.com/api/wandb"},
+            "https://forge.coreweave.com/wandb/my-team/antigravity-traces/weave/agents",
+        ),
+        (
+            {"WANDB_BASE_URL": "https://api.qa.wandb.ai"},
+            "https://qa.forge.coreweave.com/wandb/my-team/antigravity-traces/weave/agents",
         ),
         (
             {"WANDB_BASE_URL": "https://example.wandb.io"},
@@ -43,9 +55,17 @@ def test_agents_url_follows_the_wandb_app_host(
     assert agents_url("my-team/antigravity-traces") == expected
 
 
+def test_agents_url_does_not_raise_on_a_malformed_base_url(monkeypatch) -> None:
+    monkeypatch.setenv("WANDB_BASE_URL", "https://[bad")
+
+    assert agents_url("my-team/antigravity-traces") == (
+        "https://[bad/my-team/antigravity-traces/weave/agents"
+    )
+
+
 def test_agents_url_links_a_conversation() -> None:
     assert agents_url(" my-team / antigravity-traces ", "conversation 1") == (
-        "https://wandb.ai/my-team/antigravity-traces/weave/agents/conversations/conversation%201"
+        "https://forge.coreweave.com/wandb/my-team/antigravity-traces/weave/agents/conversations/conversation%201"
     )
 
 
