@@ -59,7 +59,9 @@ The hook runs with the environment that Antigravity was started in, and
 `uvx` must be on that `PATH`. If you start the Antigravity app from the Dock
 or Start menu, it doesn't see variables exported in your shell profile, so
 the hook reads the project from the settings file and the API key from the
-W&B host's entry in `~/.netrc`. Run `uvx wandb login` to save the key there.
+W&B host's entry in `~/.netrc`. For the W&B cloud that entry is
+`api.forge.coreweave.com` or `api.wandb.ai`. Run `uvx wandb login` to save the
+key there.
 
 Then start a new `agy` session. Each finished turn appears in Agent Lens. To
 check the settings again without reinstalling, run:

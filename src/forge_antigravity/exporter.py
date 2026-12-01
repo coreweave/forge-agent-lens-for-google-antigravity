@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from forge_antigravity import __version__
+from forge_antigravity.api_key import forge_netrc_api_key
 from forge_antigravity.state import ExportState, load_state, save_state
 from forge_antigravity.transcript import (
     TranscriptStep,
@@ -138,6 +139,7 @@ def export_pending_turns(
 
     session = tracing.init(
         project,
+        api_key=forge_netrc_api_key(),
         service_name="forge-agent-lens-for-google-antigravity",
         autopatch_integrations=False,
     )

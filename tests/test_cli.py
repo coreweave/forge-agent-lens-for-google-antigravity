@@ -231,6 +231,16 @@ def test_install_reads_netrc_for_the_configured_wandb_host(
     assert expected in capsys.readouterr().out
 
 
+def test_install_reads_the_netrc_entry_of_current_wandb_login(agy, tmp_path: Path, capsys) -> None:
+    netrc_file = tmp_path / ".netrc"
+    netrc_file.write_text("machine api.forge.coreweave.com\n  login user\n  password secret-key\n")
+    netrc_file.chmod(0o600)
+
+    assert cli.main(["install"]) == 0
+
+    assert "✓ W&B API key          ~/.netrc\n" in capsys.readouterr().out
+
+
 def test_install_points_an_editable_checkout_hook_at_its_own_environment(
     agy, monkeypatch, capsys
 ) -> None:
