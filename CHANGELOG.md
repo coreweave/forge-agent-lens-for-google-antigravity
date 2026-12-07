@@ -3,6 +3,13 @@
 All notable changes to this project are documented here. The project follows
 [Semantic Versioning](https://semver.org/).
 
+## [0.2.2](https://github.com/coreweave/forge-agent-lens-for-google-antigravity/compare/v0.2.1...v0.2.2) (2026-12-07)
+
+
+### Bug Fixes
+
+* find the API key saved by current wandb login ([#19](https://github.com/coreweave/forge-agent-lens-for-google-antigravity/issues/19)) ([49fd3df](https://github.com/coreweave/forge-agent-lens-for-google-antigravity/commit/49fd3df7a01ec2124a0e96a7e862a32289ec665d))
+
 ## [0.2.1](https://github.com/coreweave/forge-agent-lens-for-google-antigravity/compare/v0.2.0...v0.2.1) (2026-12-01)
 
 
