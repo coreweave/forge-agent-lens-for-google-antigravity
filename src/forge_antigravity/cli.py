@@ -19,6 +19,7 @@ from typing import TYPE_CHECKING
 from urllib.parse import unquote, urlparse
 
 from forge_antigravity import __version__, hook
+from forge_antigravity.api_key import forge_netrc_api_key
 from forge_antigravity.links import agents_url
 from forge_antigravity.settings import (
     SETTINGS_DISPLAY_PATH,
@@ -195,9 +196,11 @@ def _report(ok: bool, label: str, detail: str) -> None:
 
 
 def _api_key_source(host: str) -> str | None:
-    # Mirrors the Forge SDK's lookup: WANDB_API_KEY, then the .netrc entry for the W&B host.
+    # Mirrors the hook: WANDB_API_KEY, the Forge .netrc entry, then the SDK's W&B host lookup.
     if os.environ.get("WANDB_API_KEY"):
         return "WANDB_API_KEY"
+    if forge_netrc_api_key():
+        return "~/.netrc"
     try:
         credentials = netrc.netrc().authenticators(host)
     except (OSError, netrc.NetrcParseError):

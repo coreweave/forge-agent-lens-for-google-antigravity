@@ -67,6 +67,9 @@ def _spans(request: ExportTraceServiceRequest):
 
 def test_export_builds_forge_conversation_and_checkpoints(tmp_path: Path, monkeypatch) -> None:
     payload = _payload(tmp_path, conversation_id="sdk-boundary")
+    netrc_file = tmp_path / ".netrc"
+    netrc_file.write_text("machine api.forge.coreweave.com\n  login user\n  password forge-key\n")
+    netrc_file.chmod(0o600)
     from coreweave.forge.agentlens import tracing
 
     initialized: list[tuple[str, dict[str, object]]] = []
@@ -98,6 +101,7 @@ def test_export_builds_forge_conversation_and_checkpoints(tmp_path: Path, monkey
         (
             "team/project",
             {
+                "api_key": "forge-key",
                 "autopatch_integrations": False,
                 "service_name": "forge-agent-lens-for-google-antigravity",
             },
